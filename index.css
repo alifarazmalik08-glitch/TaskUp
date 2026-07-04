@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: 'Outfit', sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+}
+
+/* TaskUp dark theme — same values for both light and dark */
+:root {
+  --background:          195 49% 16%;
+  --foreground:          0 0% 100%;
+  --card:                195 49% 16%;
+  --card-foreground:     0 0% 100%;
+  --popover:             195 49% 16%;
+  --popover-foreground:  0 0% 100%;
+  --primary:             82 72% 64%;
+  --primary-foreground:  195 49% 16%;
+  --secondary:           193 100% 89%;
+  --secondary-foreground:195 49% 16%;
+  --muted:               195 30% 25%;
+  --muted-foreground:    193 50% 80%;
+  --accent:              11 100% 65%;
+  --accent-foreground:   0 0% 100%;
+  --destructive:         0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border:              195 30% 30%;
+  --input:               195 30% 25%;
+  --ring:                82 72% 64%;
+  --radius:              0.625rem;
+  --sidebar:             195 49% 12%;
+  --sidebar-foreground:  0 0% 100%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  button, [role="button"], a {
+    cursor: pointer;
+  }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #14313C;
+    color: #FFFFFF;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 cursor-pointer;
+    background-color: #B9E85C;
+    color: #14313C;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(185, 232, 92, 0.4);
+  }
+
+  .btn-secondary {
+    @apply px-8 py-4 rounded-full font-semibold text-lg border-2 transition-all duration-300 cursor-pointer;
+    border-color: #C8F5FF;
+    color: #C8F5FF;
+    background: transparent;
+  }
+  .btn-secondary:hover {
+    background-color: #C8F5FF;
+    color: #14313C;
+    transform: translateY(-2px);
+  }
+
+  .glass-nav {
+    background: rgba(20, 49, 60, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(200, 245, 255, 0.1);
+  }
+
+  .card-mint {
+    @apply rounded-[40px] transition-all duration-500;
+  }
+  .card-mint:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #B9E85C 0%, #C8F5FF 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 3s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.8s ease-out forwards;
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.8s ease-out forwards;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(90deg, transparent 0%, rgba(185, 232, 92, 0.1) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(185, 232, 92, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(185, 232, 92, 0.6); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(60px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
